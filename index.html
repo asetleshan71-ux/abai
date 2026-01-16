@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>40 Жас Тойға Шақырту</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #fdf6e3, #fefcf7);
+      color: #333;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    .section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .title {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .main-text {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #b8860b; /* алтын түсті */
+    }
+
+    /* Күнтізбе стилі */
+    .calendar-container {
+      margin: 20px auto;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    .calendar-month {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+      color: #b8860b;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .weekday {
+      font-size: 0.8em;
+      font-weight: bold;
+      color: #999;
+      padding-bottom: 5px;
+    }
+
+    .day {
+      padding: 8px 0;
+      font-size: 0.9em;
+      position: relative;
+    }
+
+    .selected-day {
+      background-color: #b8860b;
+      color: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      margin: 0 auto;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(184, 134, 11, 0.5);
+    }
+
+    .footer {
+      font-size: 1em;
+      color: #666;
+      margin-top: 20px;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      border-radius: 50%;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateX(0) translateY(0) rotate(0deg);}
+      100% { transform: translateX(100vw) translateY(110vh) rotate(360deg);}
+    }
+
+    .countdown {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #b8860b;
+      margin: 20px 0;
+      background: rgba(184, 134, 11, 0.1);
+      padding: 15px;
+      border-radius: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    const colors = ['#FFD700','#FF69B4','#00FFFF','#FFA500','#ADFF2F'];
+    for(let i=0; i<40; i++){
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+      confetti.style.left = Math.random()*100 + 'vw';
+      confetti.style.animationDuration = (3 + Math.random()*5) + 's';
+      confetti.style.animationDelay = Math.random()*5 + 's';
+      document.body.appendChild(confetti);
+    }
+  </script>
+
+  <div class="container">
+    <div class="section active">
+      <div class="title">Ақжолтай хабар!</div>
+      <div class="main-text">Тойға шақыру</div>
+      <div class="highlight" style="font-size: 1.2em;">Абай</div>
+    </div>
+
+    <div class="section">
+      <div class="title">Той күні:</div>
+      <div class="calendar-container">
+        <div class="calendar-month">Наурыз 2026</div>
+        <div class="calendar-grid">
+          <div class="weekday">Дс</div><div class="weekday">Сс</div><div class="weekday">Ср</div><div class="weekday">Бс</div><div class="weekday">Жм</div><div class="weekday">Сб</div><div class="weekday">Жс</div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div class="day">1</div>
+          <div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div>
+          <div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div>
+          <div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div>
+          <div class="day">23</div><div class="day">24</div><div class="day"><div class="selected-day">25</div></div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div>
+          <div class="day">30</div><div class="day">31</div>
+        </div>
+      </div>
+      <p>Сағат 19:00-де басталады</p>
+    </div>
+
+    <div class="section">
+      <div class="title">Мекен-жайымыз:</div>
+      <div class="main-text highlight">
+        Жамбыл облысы,<br>
+        Жуалы ауданы,<br>
+        Б. Момышұлы ауылы,<br>
+        "Несібелі" мейрамханасы
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="title">Той салтанатына дейін:</div>
+      <div class="countdown" id="countdown">жүктелуде...</div>
+      <div class="footer">
+        <b>RSVP / Хабарласу:</b><br>
+        +7 777 123 45 67
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Intersection Observer анимация үшін
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Кері есептеу (25 наурыз 2026)
+    const weddingDate = new Date('March 25, 2026 19:00:00').getTime();
+
+    function updateCountdown(){
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if(diff <= 0){
+        document.getElementById('countdown').innerHTML = "Той басталды!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').innerHTML = 
+        `${days} күн ${hours} сағ ${minutes} мин ${seconds} сек`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
